@@ -5,25 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404: knothole</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/mascot.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="screen">
-  <header class="man" aria-hidden="true"><span>KNOTHOLE(1)</span><span>General Commands Manual</span><span>KNOTHOLE(1)</span></header>
+<div class="page">
+  <header class="manline" aria-hidden="true">
+    <span>KNOTHOLE(1)</span>
+    <span class="mid">General Commands Manual</span>
+    <span>KNOTHOLE(1)</span>
+  </header>
   <main>
-    <section class="pitch">
-      <img src="/mascot.svg" alt="A woodpecker in thick glasses" width="120" height="153">
-      <div>
-        <h1>404<span class="cur" aria-hidden="true"></span></h1>
+    <section class="hero">
+      <h1><a href="/" class="home"><img class="logo" src="/logo.svg" alt="knothole home" width="640" height="160"></a></h1>
+      <div class="pitch">
         <p class="tag">No such file or directory.</p>
-        <p class="lede">The woodpecker looked everywhere in the tree. That page isn't in it.</p>
-        <ul class="boot"><li><b class="warn">[ FAIL ]</b> GET: ENOENT</li></ul>
-        <div class="cta"><a class="btn" href="/">Back to /</a></div>
+        <p class="lede">This page isn't in the tree. Check the address, or start from the front page.</p>
+      </div>
+      <nav class="cta" aria-label="Where to go">
+        <a class="btn" href="/">Go to the front page</a>
+        <a class="btn quiet" href="https://github.com/MooseQuest/knothole">Open the GitHub repo</a>
+      </nav>
+    </section>
+    <section class="sec" aria-labelledby="h-exit">
+      <h2 id="h-exit">EXIT STATUS</h2>
+      <div class="body">
+        <pre class="hole notfound"><span class="p">$</span> cat this-page
+cat: this-page: No such file or directory
+<span class="p">$</span> echo $?
+1</pre>
       </div>
     </section>
   </main>
-  <footer><span>MIT licensed. Not affiliated with Woodpecker CI.</span></footer>
+  <footer class="manline">
+    <span>knothole</span>
+    <span class="mid">MIT licensed. Not affiliated with Woodpecker CI.</span>
+    <span>KNOTHOLE(1)</span>
+  </footer>
 </div>
 </body>
 </html>

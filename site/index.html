@@ -7,93 +7,136 @@
 <meta name="description" content="Turn a spare PC or Mac into a walled-off Woodpecker CI runner. Outbound-only, no router ports, optional cloud backup. Open source, MIT.">
 <meta property="og:title" content="knothole">
 <meta property="og:description" content="Safe, self-hosted CI runners on your home PC or Mac.">
-<meta name="theme-color" content="#07140d">
-<link rel="icon" href="mascot.svg" type="image/svg+xml">
+<meta property="og:url" content="https://knothole.moosequest.app/">
+<link rel="canonical" href="https://knothole.moosequest.app/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#143a26">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="screen">
+<div class="page">
 
-  <header class="man" aria-hidden="true">
+  <header class="manline" aria-hidden="true">
     <span>KNOTHOLE(1)</span>
-    <span>General Commands Manual</span>
+    <span class="mid">General Commands Manual</span>
     <span>KNOTHOLE(1)</span>
   </header>
 
   <main>
-    <section class="pitch">
-      <img src="mascot.svg" alt="A woodpecker in thick glasses pecking at a knothole" width="120" height="153">
-      <div>
-        <h1>knothole<span class="cur" aria-hidden="true"></span></h1>
+    <section class="hero">
+      <h1><img class="logo" src="logo.svg" alt="knothole" width="640" height="160"></h1>
+      <div class="pitch">
         <p class="tag">Safe, self-hosted CI runners on your home PC or Mac.</p>
-        <p class="lede">Stop renting a computer you already own. knothole puts a
-          <a href="https://woodpecker-ci.org">Woodpecker CI</a> runner in a walled-off VM.
-          It dials out. Nothing dials in. Your LAN stays yours.</p>
-        <ul class="boot">
-          <li><b class="ok">[  OK  ]</b> jobs run in a VM, not on your machine</li>
-          <li><b class="ok">[  OK  ]</b> outbound only: no router ports opened</li>
-          <li><b class="ok">[  OK  ]</b> LAN, router, files and IPv6 blocked</li>
-          <li><b class="warn">[ OPT. ]</b> cloud agent takes over if you go down</li>
-        </ul>
-        <div class="cta">
-          <a class="btn" href="https://github.com/MooseQuest/knothole">Get it on GitHub</a>
-          <a class="btn alt" href="https://github.com/MooseQuest/knothole/blob/main/README.md">RTFM</a>
-        </div>
+        <p class="lede">Stop renting a computer you already own. It dials out. Nothing dials in. Your LAN stays yours.</p>
       </div>
+      <nav class="cta" aria-label="Project links">
+        <a class="btn" href="https://github.com/MooseQuest/knothole">Get it on GitHub</a>
+        <a class="btn quiet" href="https://github.com/MooseQuest/knothole#readme">Read the README</a>
+      </nav>
     </section>
 
-    <section class="right">
-      <div class="tabs">
-        <input type="radio" name="os" id="t1" checked>
-        <input type="radio" name="os" id="t2">
-        <input type="radio" name="os" id="t3">
-        <input type="radio" name="os" id="t4">
-        <div class="tabbar">
-          <label for="t1">Windows</label>
-          <label for="t2">Mac</label>
-          <label for="t3">Linux</label>
-          <label for="t4">Claude Code</label>
-        </div>
+    <section class="sec" aria-labelledby="h-name">
+      <h2 id="h-name">NAME</h2>
+      <p class="body"><b>knothole</b> - run <a href="https://woodpecker-ci.org">Woodpecker CI</a> jobs in a walled-off VM on your own PC or Mac</p>
+    </section>
 
-        <div class="panel p1">
-<pre><span class="c"># admin PowerShell. Hyper-V VM already created</span>
+    <section class="sec" aria-labelledby="h-synopsis">
+      <h2 id="h-synopsis">SYNOPSIS</h2>
+      <div class="body pair">
+
+        <div class="tabs hole" role="group" aria-label="Install steps by platform">
+          <input type="radio" name="os" id="t1" checked>
+          <input type="radio" name="os" id="t2">
+          <input type="radio" name="os" id="t3">
+          <input type="radio" name="os" id="t4">
+          <div class="tabbar">
+            <label for="t1">Windows</label>
+            <label for="t2">Mac</label>
+            <label for="t3">Linux</label>
+            <label for="t4">Claude Code</label>
+          </div>
+
+          <div class="panel p1">
+<pre><span class="c"># admin PowerShell, Hyper-V VM already created</span>
 <span class="p">PS&gt;</span> .\scripts\windows\isolate-vm.ps1
 <span class="c"># inside the VM</span>
 <span class="p">$</span> ./scripts/linux/install-agent.sh &amp;&amp; ./scripts/linux/drill.sh</pre>
-          <div class="more">Working, still in a trial run. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/windows.md">Full Windows guide</a></div>
-        </div>
+            <p class="more">Working, in a trial run. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/windows.md">Windows guide</a></p>
+          </div>
 
-        <div class="panel p2">
+          <div class="panel p2">
 <pre><span class="p">$</span> brew install lima
 <span class="p">$</span> limactl start --name=knothole template://ubuntu-lts
 <span class="c"># inside the VM</span>
 <span class="p">$</span> ./scripts/linux/install-agent.sh &amp;&amp; ./scripts/linux/drill.sh</pre>
-          <div class="more">Experimental, untested. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/mac.md">Mac guide</a></div>
-        </div>
+            <p class="more">Documented, untested. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/mac.md">Mac guide</a></p>
+          </div>
 
-        <div class="panel p3">
+          <div class="panel p3">
 <pre><span class="c"># a VM on its own network, or a spare box on its own VLAN</span>
 <span class="p">$</span> cp knothole.conf.example knothole.conf
 <span class="p">$</span> ./scripts/linux/install-agent.sh &amp;&amp; ./scripts/linux/drill.sh</pre>
-          <div class="more">Same scripts, you bring the walls. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/linux.md">Linux guide</a></div>
-        </div>
+            <p class="more">Same scripts, you bring the walls. Untested end to end. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/linux.md">Linux guide</a></p>
+          </div>
 
-        <div class="panel p4">
+          <div class="panel p4">
 <pre><span class="p">$</span> git clone https://github.com/MooseQuest/knothole &amp;&amp; cd knothole &amp;&amp; claude
 <span class="c"># then say:</span>
 Set up knothole for my PC. Read README.md first.
 I'll type every secret myself.</pre>
-          <div class="more">You type the secrets, it does the rest. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/claude-code.md">Claude Code guide</a></div>
+            <p class="more">You type the secrets, it does the rest. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/claude-code.md">Claude Code guide</a></p>
+          </div>
         </div>
+
+        <figure class="drill hole">
+<pre><span class="p">$</span> ./scripts/linux/drill.sh
+walls (all of these must be blocked):
+<span class="l">  <b class="ok">[ OK ]</b> default gateway / host blocked</span>
+<span class="l">  <b class="ok">[ OK ]</b> your home public IP blocked</span>
+<span class="l">  <b class="ok">[ OK ]</b> IPv6 internet blocked</span>
+door (these must work):
+<span class="l">  <b class="ok">[ OK ]</b> tunnel reaches your Woodpecker server</span>
+<span class="l pass">DRILL PASSED</span></pre>
+          <figcaption>Sample output, shortened.</figcaption>
+        </figure>
+
       </div>
     </section>
 
-    <img class="diagram" src="diagram.svg" alt="Diagram: your Woodpecker server in the cloud talks through a Cloudflare tunnel to an agent in a VM on your PC. The agent dials out. The VM is walled off from your home network. An optional cloud agent is the backup." width="960" height="360">
+    <section class="sec" aria-labelledby="h-desc">
+      <h2 id="h-desc">DESCRIPTION</h2>
+      <figure class="body hole diagram">
+        <picture>
+          <source media="(max-width: 700px)" srcset="diagram-tall.svg" width="400" height="720">
+          <img src="diagram.svg" alt="Diagram: an agent in a walled-off VM on your PC or Mac dials out through a Cloudflare tunnel to your Woodpecker server in the cloud, which never dials in. Walls block the VM from your LAN, router, files, IPv6 and inbound traffic. An optional cloud agent is the backup." width="1200" height="300">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="sec" aria-labelledby="h-see">
+      <h2 id="h-see">SEE ALSO</h2>
+      <p class="body refs">
+        <a href="https://github.com/MooseQuest/knothole#readme">README</a>
+        <a href="https://github.com/MooseQuest/knothole/blob/main/docs/security.md">security</a>
+        <a href="https://github.com/MooseQuest/knothole/blob/main/docs/windows.md">windows</a>
+        <a href="https://github.com/MooseQuest/knothole/blob/main/docs/mac.md">mac</a>
+        <a href="https://github.com/MooseQuest/knothole/blob/main/docs/linux.md">linux</a>
+        <a href="https://github.com/MooseQuest/knothole/blob/main/docs/claude-code.md">claude-code</a>
+        <a href="https://github.com/MooseQuest/knothole/blob/main/LICENSE">LICENSE</a>
+      </p>
+    </section>
+
+    <section class="sec" aria-labelledby="h-bugs">
+      <h2 id="h-bugs">BUGS</h2>
+      <p class="body">Windows works, in a trial run. Mac and Linux are untested. <a href="https://github.com/MooseQuest/knothole/issues">Report bugs on GitHub</a>; never paste a token or home IP.</p>
+    </section>
   </main>
 
-  <footer>
-    <span>MIT licensed. Not affiliated with Woodpecker CI. Mascot is original.</span>
-    <span>$ sudo make me a sandwich <span class="ok">-&gt; okay.</span></span>
+  <footer class="manline">
+    <span>knothole</span>
+    <span class="mid">MIT licensed. Not affiliated with Woodpecker CI.</span>
+    <span>KNOTHOLE(1)</span>
   </footer>
 </div>
 </body>
