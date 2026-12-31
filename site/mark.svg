@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="knothole">
+  <title>knothole</title>
+  <!-- wall (backing), knothole, crest, head, beak (outbound), glasses arm, glasses + eye, pupil -->
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#0c2417" stroke="#2e8f55" stroke-width="4"/>
+    <circle cx="56" cy="70" r="36" fill="#07140d" stroke="#2e8f55" stroke-width="6"/>
+    <path d="M40 52 L30 24 L50 40 L56 16 L68 40 L84 28 L76 54 Z" fill="#e63b2e"/>
+    <circle cx="56" cy="70" r="26" fill="#39ff7a"/>
+    <path d="M78 62 L118 71 L78 82 Z" fill="#ffc83d"/>
+    <path d="M50 64 L32 60" stroke="#07140d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="62" cy="64" r="11" fill="#f4ecd8" stroke="#07140d" stroke-width="4"/>
+    <circle cx="65" cy="64" r="4" fill="#07140d"/>
+</svg>

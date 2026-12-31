@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720" role="img" aria-labelledby="t d" font-family="ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace">
+  <title id="t">How knothole works</title>
+  <desc id="d">An agent inside an isolated VM on your PC or Mac dials out through a Cloudflare tunnel to your Woodpecker server in the cloud. The server never dials in. Walls block the VM from your LAN, router, files, IPv6 and all inbound traffic. An optional on-demand cloud agent runs the queue if the PC goes down.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#39ff7a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a4a"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#ff5a4a" stroke-opacity=".35" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="400" height="720" fill="#07140d"/>
+
+  <!-- the cloud: Woodpecker server -->
+  <rect x="16" y="16" width="368" height="128" rx="8" fill="#0c2417" stroke="#2e8f55" stroke-width="2"/>
+  <text x="34" y="46" fill="#ffc83d" font-size="17" font-weight="bold">THE CLOUD</text>
+  <rect x="34" y="60" width="332" height="44" rx="5" fill="#123524" stroke="#39ff7a"/>
+  <text x="200" y="88" fill="#f4ecd8" font-size="17" text-anchor="middle">Woodpecker server</text>
+  <text x="34" y="130" fill="#8fbf9f" font-size="15">queues jobs, never dials in</text>
+
+  <!-- tunnel -->
+  <path d="M200 182 V152" stroke="#39ff7a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <rect x="90" y="184" width="220" height="86" rx="8" fill="#0c2417" stroke="#4aa3ff" stroke-width="2"/>
+  <text x="200" y="212" fill="#4aa3ff" font-size="17" font-weight="bold" text-anchor="middle">TUNNEL</text>
+  <text x="200" y="235" fill="#f4ecd8" font-size="15" text-anchor="middle">Cloudflare Access</text>
+  <text x="200" y="256" fill="#8fbf9f" font-size="14" text-anchor="middle">TLS, token required</text>
+
+  <!-- the agent dials out -->
+  <path d="M200 356 V278" stroke="#39ff7a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="214" y="312" fill="#39ff7a" font-size="15" font-weight="bold">dials OUT</text>
+  <text x="214" y="332" fill="#8fbf9f" font-size="13">tcp 443</text>
+
+  <!-- your PC or Mac -->
+  <rect x="16" y="290" width="368" height="300" rx="10" fill="none" stroke="#ffc83d" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="34" y="316" fill="#ffc83d" font-size="16" font-weight="bold">YOUR PC</text>
+  <text x="34" y="336" fill="#ffc83d" font-size="16" font-weight="bold">OR MAC</text>
+
+  <rect x="34" y="356" width="332" height="124" rx="8" fill="#0c2417" stroke="#39ff7a" stroke-width="3"/>
+  <text x="50" y="382" fill="#39ff7a" font-size="16" font-weight="bold">THE KNOTHOLE (a VM)</text>
+  <rect x="50" y="396" width="126" height="42" rx="5" fill="#123524" stroke="#f4ecd8" stroke-opacity=".5"/>
+  <text x="113" y="422" fill="#f4ecd8" font-size="15" text-anchor="middle">CI agent</text>
+  <rect x="200" y="396" width="150" height="42" rx="5" fill="#123524" stroke="#f4ecd8" stroke-opacity=".5"/>
+  <text x="275" y="422" fill="#f4ecd8" font-size="15" text-anchor="middle">Docker jobs</text>
+  <path d="M176 417 H196" stroke="#39ff7a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="50" y="464" fill="#8fbf9f" font-size="13">5 GiB per job, 2 at a time</text>
+
+  <rect x="34" y="496" width="332" height="78" rx="8" fill="url(#hatch)" stroke="#ff5a4a" stroke-width="2"/>
+  <rect x="48" y="506" width="304" height="58" rx="4" fill="#07140d" fill-opacity=".85"/>
+  <text x="200" y="529" fill="#ff5a4a" font-size="16" font-weight="bold" text-anchor="middle">WALLS: BLOCKED</text>
+  <text x="200" y="552" fill="#ffd2cc" font-size="13" text-anchor="middle">your LAN, router, files, IPv6, inbound</text>
+
+  <!-- backup -->
+  <rect x="16" y="610" width="368" height="94" rx="8" fill="none" stroke="#8fbf9f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="34" y="637" fill="#ffc83d" font-size="16" font-weight="bold">BACKUP (optional)</text>
+  <text x="34" y="662" fill="#f4ecd8" font-size="14">PC down? A cloud agent starts,</text>
+  <text x="34" y="684" fill="#f4ecd8" font-size="14">runs the queue, then goes away.</text>
+</svg>
