@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280" role="img" aria-label="A cheeky woodpecker pecking at a knothole in a tree">
+  <!-- trunk -->
+  <rect x="120" y="0" width="100" height="280" fill="#5a3a1e"/>
+  <rect x="120" y="0" width="14" height="280" fill="#3f2713"/>
+  <path d="M150 20 q6 30 0 60 M185 60 q-6 40 0 80 M160 170 q8 30 0 70" stroke="#7a5230" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- leaves -->
+  <path d="M220 18 q-40 -8 -70 14 q34 12 70 -2z" fill="#39b86a"/>
+  <path d="M220 250 q-38 6 -62 -12 q32 -14 62 -2z" fill="#2e9a58"/>
+  <!-- knothole -->
+  <ellipse cx="150" cy="128" rx="20" ry="26" fill="#1a0f06"/>
+  <ellipse cx="152" cy="130" rx="12" ry="18" fill="#000"/>
+  <circle cx="152" cy="132" r="3.5" fill="#39ff7a"/>
+  <circle cx="145" cy="124" r="2" fill="#39ff7a" opacity=".6"/>
+  <!-- tail -->
+  <path d="M42 214 L8 262 L38 252 L52 232z" fill="#1f4e9c"/>
+  <path d="M52 220 L30 270 L58 250z" fill="#2b6fd6"/>
+  <!-- body -->
+  <ellipse cx="70" cy="176" rx="40" ry="62" fill="#2b6fd6"/>
+  <ellipse cx="86" cy="186" rx="24" ry="46" fill="#f4ecd8"/>
+  <!-- wing -->
+  <path d="M42 150 q-22 40 6 92 q22 -34 8 -88z" fill="#1f4e9c"/>
+  <!-- feet -->
+  <path d="M84 230 l22 6 M84 238 l22 -2 M84 246 l20 -10" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="82" cy="104" r="34" fill="#2b6fd6"/>
+  <!-- crest -->
+  <path d="M52 86 L40 44 L66 70 L68 28 L88 66 L106 40 L104 80 Z" fill="#e63b2e"/>
+  <path d="M60 80 L52 60 L68 74z" fill="#ff7a4a"/>
+  <!-- beak -->
+  <path d="M112 104 L150 118 L112 124 Z" fill="#ffc83d" stroke="#d89a10" stroke-width="2" stroke-linejoin="round"/>
+  <!-- face -->
+  <circle cx="98" cy="100" r="11" fill="#fff"/>
+  <circle cx="102" cy="102" r="5" fill="#111"/>
+  <circle cx="104" cy="100" r="1.6" fill="#fff"/>
+  <path d="M86 88 L112 94" stroke="#0b1a12" stroke-width="4" stroke-linecap="round"/>
+  <!-- thick-rimmed glasses, because of course -->
+  <circle cx="98" cy="100" r="14" fill="none" stroke="#0b1a12" stroke-width="3"/>
+  <path d="M84 98 L70 94" stroke="#0b1a12" stroke-width="3"/>
+</svg>

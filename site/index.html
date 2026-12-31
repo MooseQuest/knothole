@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knothole: safe, self-hosted CI runners on your home PC or Mac</title>
+<meta name="description" content="Turn a spare PC or Mac into a walled-off Woodpecker CI runner. Outbound-only, no router ports, optional cloud backup. Open source, MIT.">
+<meta property="og:title" content="knothole">
+<meta property="og:description" content="Safe, self-hosted CI runners on your home PC or Mac.">
+<meta name="theme-color" content="#07140d">
+<link rel="icon" href="mascot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="screen">
+
+  <header class="man" aria-hidden="true">
+    <span>KNOTHOLE(1)</span>
+    <span>General Commands Manual</span>
+    <span>KNOTHOLE(1)</span>
+  </header>
+
+  <main>
+    <section class="pitch">
+      <img src="mascot.svg" alt="A woodpecker in thick glasses pecking at a knothole" width="120" height="153">
+      <div>
+        <h1>knothole<span class="cur" aria-hidden="true"></span></h1>
+        <p class="tag">Safe, self-hosted CI runners on your home PC or Mac.</p>
+        <p class="lede">Stop renting a computer you already own. knothole puts a
+          <a href="https://woodpecker-ci.org">Woodpecker CI</a> runner in a walled-off VM.
+          It dials out. Nothing dials in. Your LAN stays yours.</p>
+        <ul class="boot">
+          <li><b class="ok">[  OK  ]</b> jobs run in a VM, not on your machine</li>
+          <li><b class="ok">[  OK  ]</b> outbound only: no router ports opened</li>
+          <li><b class="ok">[  OK  ]</b> LAN, router, files and IPv6 blocked</li>
+          <li><b class="warn">[ OPT. ]</b> cloud agent takes over if you go down</li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="https://github.com/MooseQuest/knothole">Get it on GitHub</a>
+          <a class="btn alt" href="https://github.com/MooseQuest/knothole/blob/main/README.md">RTFM</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="tabs">
+        <input type="radio" name="os" id="t1" checked>
+        <input type="radio" name="os" id="t2">
+        <input type="radio" name="os" id="t3">
+        <input type="radio" name="os" id="t4">
+        <div class="tabbar">
+          <label for="t1">Windows</label>
+          <label for="t2">Mac</label>
+          <label for="t3">Linux</label>
+          <label for="t4">Claude Code</label>
+        </div>
+
+        <div class="panel p1">
+<pre><span class="c"># admin PowerShell. Hyper-V VM already created</span>
+<span class="p">PS&gt;</span> .\scripts\windows\isolate-vm.ps1
+<span class="c"># inside the VM</span>
+<span class="p">$</span> ./scripts/linux/install-agent.sh &amp;&amp; ./scripts/linux/drill.sh</pre>
+          <div class="more">Working, still in a trial run. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/windows.md">Full Windows guide</a></div>
+        </div>
+
+        <div class="panel p2">
+<pre><span class="p">$</span> brew install lima
+<span class="p">$</span> limactl start --name=knothole template://ubuntu-lts
+<span class="c"># inside the VM</span>
+<span class="p">$</span> ./scripts/linux/install-agent.sh &amp;&amp; ./scripts/linux/drill.sh</pre>
+          <div class="more">Experimental, untested. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/mac.md">Mac guide</a></div>
+        </div>
+
+        <div class="panel p3">
+<pre><span class="c"># a VM on its own network, or a spare box on its own VLAN</span>
+<span class="p">$</span> cp knothole.conf.example knothole.conf
+<span class="p">$</span> ./scripts/linux/install-agent.sh &amp;&amp; ./scripts/linux/drill.sh</pre>
+          <div class="more">Same scripts, you bring the walls. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/linux.md">Linux guide</a></div>
+        </div>
+
+        <div class="panel p4">
+<pre><span class="p">$</span> git clone https://github.com/MooseQuest/knothole &amp;&amp; cd knothole &amp;&amp; claude
+<span class="c"># then say:</span>
+Set up knothole for my PC. Read README.md first.
+I'll type every secret myself.</pre>
+          <div class="more">You type the secrets, it does the rest. <a href="https://github.com/MooseQuest/knothole/blob/main/docs/claude-code.md">Claude Code guide</a></div>
+        </div>
+      </div>
+    </section>
+
+    <img class="diagram" src="diagram.svg" alt="Diagram: your Woodpecker server in the cloud talks through a Cloudflare tunnel to an agent in a VM on your PC. The agent dials out. The VM is walled off from your home network. An optional cloud agent is the backup." width="960" height="360">
+  </main>
+
+  <footer>
+    <span>MIT licensed. Not affiliated with Woodpecker CI. Mascot is original.</span>
+    <span>$ sudo make me a sandwich <span class="ok">-&gt; okay.</span></span>
+  </footer>
+</div>
+</body>
+</html>

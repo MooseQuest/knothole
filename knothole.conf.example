@@ -1,0 +1,25 @@
+# knothole.conf.example -- copy to knothole.conf and edit. knothole.conf is git-ignored.
+# No secrets belong in this file. Secrets are typed at hidden prompts during setup.
+
+# ---- Woodpecker server -------------------------------------------------------
+# Mode A (recommended): outbound-only Cloudflare Tunnel + Access service token.
+#   TUNNEL_HOSTNAME is the Access-protected hostname that fronts your server's gRPC port.
+# Mode B: leave TUNNEL_HOSTNAME empty and set SERVER_GRPC to host:port of a gRPC endpoint
+#   that is reachable over the internet (TLS on). Simpler, but you expose gRPC publicly.
+TUNNEL_HOSTNAME=grpc-ci.example.com
+SERVER_GRPC=
+
+# ---- Agent -------------------------------------------------------------------
+AGENT_NAME=home-pc-1
+# Comma separated. Pipelines select this agent by matching labels.
+AGENT_LABELS=location=home
+MAX_WORKFLOWS=2
+# Per-container memory cap in bytes (5 GiB shown)
+MEM_LIMIT_BYTES=5368709120
+WOODPECKER_VERSION=v3.16.0
+
+# ---- Windows / Hyper-V only (scripts/windows/isolate-vm.ps1) ------------------
+VM_NAME=knothole
+# Your home's public IPv4. Used only for a deny rule so a job can't hairpin back to
+# your own router. Look it up yourself; do not commit it.
+HOME_PUBLIC_IP=

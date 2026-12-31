@@ -1,0 +1,9 @@
+# Your own settings and anything secret never gets committed
+knothole.conf
+*.env
+home-public-ip.txt
+*-report.txt
+*.key
+*.pem
+.DS_Store
+Thumbs.db
