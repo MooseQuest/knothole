@@ -7,3 +7,6 @@ home-public-ip.txt
 *.pem
 .DS_Store
 Thumbs.db
+
+# vault-kit manifest: kept on disk, never committed in a public repo
+.vault.toml
