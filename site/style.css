@@ -77,12 +77,26 @@ h1 { margin: 0; line-height: 0; }
 .cta { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
 .btn {
   display: block; text-align: center; text-decoration: none;
-  padding: 8px 16px; border-radius: 10px; font-weight: 700;
+  padding: 8px 16px; border-radius: 6px; font-weight: 700;
   background: var(--crest); color: var(--cream); border: 2px solid var(--crest);
 }
 .btn:hover { background: var(--crest-hi); border-color: var(--crest-hi); color: var(--hole); }
 .btn.quiet { background: transparent; color: var(--beak); border-color: var(--beak); }
 .btn.quiet:hover { background: var(--beak); color: var(--hole); }
+
+/* GitHub button: dark neutral with the Octocat mark, in github.com's own dark-theme colors and system sans */
+.btn.gh {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #212830; color: #f0f6fc; border-color: #3d444d;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-weight: 600; font-size: 15px;
+}
+.btn.gh svg { flex: none; display: block; }
+.btn.gh:hover { background: #2a313c; border-color: #9198a1; color: #ffffff; }
+
+/* Star badge from ghbtns.com, the only third-party frame on the site (frame-src in _headers).
+   color-scheme: light matches the badge's own page, so the frame stays transparent on this dark page. */
+.ghstar { display: block; flex: none; align-self: center; width: 84px; height: 30px; border: 0; overflow: hidden; color-scheme: light; }
 
 /* man sections: bold head hanging in the left gutter */
 .sec { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); gap: 0 12px; align-items: start; }
